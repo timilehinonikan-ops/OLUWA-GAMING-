@@ -1,404 +1,1132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b16">
-
-<title>OLUWA GAMES</title>
+<title>OLUWA Millionaire</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
 body{
-    background:#080b16;
+    margin:0;
+    background:#050b24;
     color:white;
+    font-family:Arial,sans-serif;
 }
 
-/* HEADER */
-header{
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:rgba(8,11,22,.95);
-    border-bottom:1px solid #20263a;
-    padding:15px 20px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.logo{
-    font-size:22px;
-    font-weight:bold;
-    color:#00e5ff;
-}
-
-.logo span{
-    color:#fff;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:15px;
-    font-size:14px;
-}
-
-/* HERO */
-.hero{
-    min-height:480px;
-    padding:80px 20px;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    background:
-      radial-gradient(circle at top,#163b58 0%,#080b16 55%);
-}
-
-.hero h1{
-    font-size:48px;
-    margin-bottom:12px;
-}
-
-.hero h1 span{
-    color:#00e5ff;
-}
-
-.hero p{
-    color:#aeb6c7;
-    max-width:600px;
-    line-height:1.6;
-    margin-bottom:25px;
-}
-
-.btn{
-    display:inline-block;
-    padding:14px 24px;
-    border-radius:30px;
-    background:#00e5ff;
-    color:#001015;
-    text-decoration:none;
-    font-weight:bold;
-    margin:5px;
-    border:none;
-    cursor:pointer;
-}
-
-.btn.secondary{
-    background:#171d2d;
-    color:white;
-    border:1px solid #30394f;
-}
-
-/* SECTION */
-section{
-    padding:55px 20px;
-    max-width:1100px;
+#app{
+    max-width:500px;
     margin:auto;
-}
-
-.title{
-    text-align:center;
-    margin-bottom:30px;
-}
-
-.title h2{
-    font-size:30px;
-}
-
-.title p{
-    color:#8f98ab;
-    margin-top:8px;
-}
-
-/* GAMES */
-.games{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:20px;
-}
-
-.game{
-    background:#101524;
-    border:1px solid #222b40;
-    border-radius:20px;
-    overflow:hidden;
-    transition:.25s;
-}
-
-.game:hover{
-    transform:translateY(-5px);
-    border-color:#00e5ff;
-}
-
-.game-image{
-    height:180px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:70px;
-    background:linear-gradient(135deg,#17253c,#0a101f);
-}
-
-.game-info{
     padding:20px;
 }
 
-.game-info h3{
-    margin-bottom:8px;
+.screen{
+    display:none;
 }
 
-.game-info p{
-    color:#929bad;
-    line-height:1.5;
-    font-size:14px;
-    margin-bottom:15px;
+.show{
+    display:block;
 }
 
-.tag{
-    display:inline-block;
-    background:#192b39;
-    color:#00e5ff;
-    padding:5px 9px;
-    border-radius:20px;
-    font-size:11px;
+.logo{
+    width:100px;
+    height:100px;
+    background:#ffd700;
+    color:#07102b;
+    border-radius:50%;
+    margin:40px auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    border:5px solid white;
+}
+
+h1{
+    text-align:center;
+    color:#ffd700;
+}
+
+.center{
+    text-align:center;
+}
+
+.btn{
+    width:100%;
+    padding:16px;
+    margin-top:12px;
+    border:0;
+    border-radius:12px;
+    background:#ffd700;
+    color:#07102b;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    color:#ffd700;
+    font-weight:bold;
+}
+
+.timer{
+    width:60px;
+    height:60px;
+    border:4px solid #ffd700;
+    border-radius:50%;
+    margin:20px auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.question{
+    background:#111b45;
+    border:2px solid #304276;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    font-size:19px;
     margin-bottom:12px;
 }
 
-/* ABOUT */
-.about{
-    background:#0d1220;
-    max-width:none;
+.answer{
+    width:100%;
+    padding:15px;
+    margin:5px 0;
+    border-radius:10px;
+    border:2px solid #304276;
+    background:#111b45;
+    color:white;
+    text-align:left;
+    font-size:16px;
+}
+
+.selected{
+    background:#806500 !important;
+    border-color:#ffd700 !important;
+}
+
+.correct{
+    background:#08743d !important;
+    border-color:#00ff88 !important;
+}
+
+.wrong{
+    background:#8a1425 !important;
+    border-color:red !important;
+}
+
+.subject{
     text-align:center;
+    color:#ffd700;
+    font-weight:bold;
 }
 
-.about-content{
-    max-width:750px;
-    margin:auto;
-}
-
-.about p{
-    color:#aeb6c7;
-    line-height:1.8;
-}
-
-/* FOOTER */
-footer{
+.feedback{
     text-align:center;
-    padding:35px 20px;
-    background:#05070d;
-    color:#727b8d;
-    border-top:1px solid #1b2232;
+    font-size:20px;
+    font-weight:bold;
+    margin:12px;
 }
 
-footer strong{
-    color:#00e5ff;
+.result{
+    text-align:center;
+    margin-top:100px;
 }
 
-/* MOBILE */
-@media(max-width:600px){
-    header{
-        padding:13px 15px;
-    }
+.big{
+    font-size:60px;
+}
 
-    nav a{
-        margin-left:8px;
-        font-size:12px;
-    }
+#ladder{
+    margin-top:20px;
+    background:#0d1535;
+    padding:10px;
+    border-radius:10px;
+}
 
-    .hero h1{
-        font-size:38px;
-    }
+.money{
+    display:flex;
+    justify-content:space-between;
+    padding:5px;
+}
 
-    .hero{
-        min-height:430px;
-    }
+.current{
+    background:#806500;
+    border-radius:5px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">OLUWA <span>GAMES</span></div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#games">Games</a>
-        <a href="#about">About</a>
-    </nav>
-</header>
-
+<div id="app">
 
 <!-- HOME -->
-<div class="hero" id="home">
+<div id="home" class="screen show">
 
-    <h1>Welcome to <span>OLUWA</span> GAMES</h1>
+    <div class="logo">OLUWA</div>
 
-    <p>
-        Discover exciting games created by OLUWA.
-        Challenge yourself, have fun and play anywhere.
+    <h1>WHO WANTS TO<br>BE A MILLIONAIRE?</h1>
+
+    <p class="center">
+        🧮 MATHEMATICS<br>
+        ⚡ PHYSICS<br>
+        🧪 CHEMISTRY
     </p>
 
-    <div>
-        <a class="btn" href="#games">🎮 Explore Games</a>
-        <a class="btn secondary" href="#about">ℹ️ About Us</a>
+    <button class="btn" onclick="startGame()">
+        ▶ START GAME
+    </button>
+
+</div>
+
+
+<!-- GAME -->
+<div id="game" class="screen">
+
+    <div class="top">
+        <span id="stage">STAGE 1</span>
+        <span id="prize">₦100</span>
+    </div>
+
+    <div id="timer" class="timer">30</div>
+
+    <div id="subject" class="subject">
+        MATHEMATICS
+    </div>
+
+    <div id="question" class="question">
+        Question
+    </div>
+
+    <button id="answer0" class="answer" onclick="selectAnswer(0)">
+        A. Answer
+    </button>
+
+    <button id="answer1" class="answer" onclick="selectAnswer(1)">
+        B. Answer
+    </button>
+
+    <button id="answer2" class="answer" onclick="selectAnswer(2)">
+        C. Answer
+    </button>
+
+    <button id="answer3" class="answer" onclick="selectAnswer(3)">
+        D. Answer
+    </button>
+
+    <div id="feedback" class="feedback"></div>
+
+    <button id="submitButton" class="btn" onclick="submitAnswer()">
+        SUBMIT ANSWER
+    </button>
+
+    <button id="nextButton" class="btn"
+            onclick="nextQuestion()"
+            style="display:none;">
+        NEXT STAGE ➡️
+    </button>
+
+    <div id="ladder">
+
+        <h3 style="text-align:center;color:#ffd700;">
+            💰 PRIZE LADDER
+        </h3>
+
+        <div id="money0" class="money">1 <span>₦100</span></div>
+        <div id="money1" class="money">2 <span>₦150</span></div>
+        <div id="money2" class="money">3 <span>₦200</span></div>
+        <div id="money3" class="money">4 <span>₦300</span></div>
+        <div id="money4" class="money">5 <span>₦500</span></div>
+        <div id="money5" class="money">6 <span>₦1,000</span></div>
+        <div id="money6" class="money">7 <span>₦2,500</span></div>
+        <div id="money7" class="money">8 <span>₦5,000</span></div>
+        <div id="money8" class="money">9 <span>₦10,000</span></div>
+        <div id="money9" class="money">10 <span>₦25,000</span></div>
+        <div id="money10" class="money">11 <span>₦50,000</span></div>
+        <div id="money11" class="money">12 <span>₦100,000</span></div>
+        <div id="money12" class="money">13 <span>₦250,000</span></div>
+        <div id="money13" class="money">14 <span>₦500,000</span></div>
+        <div id="money14" class="money">15 <span>₦1,000,000</span></div>
+
     </div>
 
 </div>
 
 
-<!-- GAMES -->
-<section id="games">
+<!-- RESULT -->
+<div id="result" class="screen">
 
-    <div class="title">
-        <h2>🎮 Our Games</h2>
-        <p>Choose a game and start playing.</p>
-    </div>
+    <div class="result">
 
-    <div class="games">
+        <div id="resultIcon" class="big">🏆</div>
 
-        <!-- GAME 1 -->
-        <div class="game">
+        <h1 id="resultTitle">GAME OVER</h1>
 
-            <div class="game-image">
-                🧠
-            </div>
+        <p id="resultText"></p>
 
-            <div class="game-info">
+        <button class="btn" onclick="startGame()">
+            🔄 PLAY AGAIN
+        </button>
 
-                <span class="tag">QUIZ</span>
-
-                <h3>OLUWA Millionaire</h3>
-
-                <p>
-                    Test your knowledge with challenging
-                    Mathematics, Physics and Chemistry questions.
-                </p>
-
-                <!-- CHANGE YOUR APK LINK HERE -->
-                <a class="btn"
-                   href="YOUR_MILLIONAIRE_APK_LINK"
-                   download>
-                   ⬇️ Download
-                </a>
-
-            </div>
-        </div>
-
-
-        <!-- GAME 2 -->
-        <div class="game">
-
-            <div class="game-image">
-                🏃
-            </div>
-
-            <div class="game-info">
-
-                <span class="tag">ACTION</span>
-
-                <h3>OLUWA Runner</h3>
-
-                <p>
-                    Run, dodge obstacles and survive for
-                    as long as possible. Beat your high score!
-                </p>
-
-                <!-- CHANGE YOUR APK LINK HERE -->
-                <a class="btn"
-                   href="YOUR_RUNNER_APK_LINK"
-                   download>
-                   ⬇️ Download
-                </a>
-
-            </div>
-        </div>
-
-
-        <!-- COMING SOON -->
-        <div class="game">
-
-            <div class="game-image">
-                🚀
-            </div>
-
-            <div class="game-info">
-
-                <span class="tag">COMING SOON</span>
-
-                <h3>New OLUWA Game</h3>
-
-                <p>
-                    Another exciting game is currently
-                    being developed. Stay tuned!
-                </p>
-
-                <button class="btn secondary"
-                        onclick="alert('Coming soon! 🔥')">
-                    🔒 Coming Soon
-                </button>
-
-            </div>
-        </div>
+        <button class="btn" onclick="goHome()">
+            🏠 HOME
+        </button>
 
     </div>
 
-</section>
+</div>
 
-
-<!-- ABOUT -->
-<section class="about" id="about">
-
-    <div class="about-content">
-
-        <div class="title">
-            <h2>🔥 About OLUWA GAMES</h2>
-        </div>
-
-        <p>
-            OLUWA GAMES is an independent gaming project
-            focused on creating fun and challenging games
-            for mobile players.
-        </p>
-
-        <br>
-
-        <p>
-            More games, updates and challenges are coming.
-            Thanks for supporting OLUWA GAMES! ❤️
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- FOOTER -->
-<footer>
-
-    <p>
-        © 2026 <strong>OLUWA GAMES</strong>
-    </p>
-
-    <p style="margin-top:8px;">
-        Play. Challenge. Enjoy. 🎮
-    </p>
-
-</footer>
+</div>
 
 
 <script>
-console.log("OLUWA GAMES website loaded successfully!");
+
+/* =========================
+   QUESTION BANK
+   ========================= */
+
+var questions = [
+
+/* MATHEMATICS */
+
+{
+subject:"MATHEMATICS",
+question:"What is 12 + 8?",
+answers:["18","20","22","24"],
+correct:1
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 15 × 4?",
+answers:["45","50","60","75"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 100 ÷ 5?",
+answers:["10","15","20","25"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 9²?",
+answers:["18","72","81","99"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is √64?",
+answers:["6","7","8","9"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"Solve: x + 5 = 12",
+answers:["5","6","7","8"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 25% of 200?",
+answers:["25","40","50","75"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 3³?",
+answers:["6","9","27","81"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 2⁵?",
+answers:["10","16","25","32"],
+correct:3
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 144 ÷ 12?",
+answers:["10","11","12","14"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 7 × 8?",
+answers:["48","54","56","64"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 50% of 80?",
+answers:["20","30","40","50"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 11²?",
+answers:["111","121","131","144"],
+correct:1
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 3/4 of 20?",
+answers:["10","12","15","18"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is the mean of 2, 4 and 6?",
+answers:["3","4","5","6"],
+correct:1
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 5² + 3?",
+answers:["25","28","30","35"],
+correct:1
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is the next prime after 7?",
+answers:["8","9","10","11"],
+correct:3
+},
+
+{
+subject:"MATHEMATICS",
+question:"How many degrees are in a right angle?",
+answers:["45","60","90","180"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 1/2 + 1/4?",
+answers:["1/4","1/2","3/4","1"],
+correct:2
+},
+
+{
+subject:"MATHEMATICS",
+question:"What is 0.75 as a fraction?",
+answers:["1/2","2/3","3/4","4/5"],
+correct:2
+},
+
+/* PHYSICS */
+
+{
+subject:"PHYSICS",
+question:"What is the SI unit of force?",
+answers:["Joule","Newton","Watt","Pascal"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"What is the SI unit of energy?",
+answers:["Newton","Joule","Watt","Volt"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"Speed is distance divided by what?",
+answers:["Mass","Time","Force","Energy"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"Which instrument measures temperature?",
+answers:["Ammeter","Thermometer","Voltmeter","Barometer"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"What is the approximate acceleration due to gravity?",
+answers:["2.8 m/s²","5.8 m/s²","9.8 m/s²","15 m/s²"],
+correct:2
+},
+
+{
+subject:"PHYSICS",
+question:"Which instrument measures electric current?",
+answers:["Voltmeter","Ammeter","Barometer","Thermometer"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"Which instrument measures voltage?",
+answers:["Ammeter","Voltmeter","Thermometer","Balance"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"Kinetic energy is associated with?",
+answers:["Motion","Position","Temperature","Pressure"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"What is the SI unit of power?",
+answers:["Joule","Watt","Newton","Ohm"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"What force pulls objects toward Earth?",
+answers:["Friction","Gravity","Magnetism","Tension"],
+correct:1
+},
+
+{
+subject:"PHYSICS",
+question:"What is the SI unit of pressure?",
+answers:["Pascal","Joule","Watt","Newton"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"What is momentum equal to?",
+answers:["mv","ma","m/v","v/m"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"What is density?",
+answers:["Mass/volume","Volume/mass","Force/area","Mass×volume"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"What is Ohm's law?",
+answers:["V=IR","F=ma","P=Fd","W=mg"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"What is the unit of frequency?",
+answers:["Hertz","Newton","Joule","Tesla"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"Sound needs what to travel?",
+answers:["A medium","Vacuum","Light","Electricity"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"Which particle has a negative charge?",
+answers:["Proton","Neutron","Electron","Nucleus"],
+correct:2
+},
+
+{
+subject:"PHYSICS",
+question:"Which quantity is measured in watts?",
+answers:["Power","Force","Mass","Energy"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"Which type of energy is stored in a stretched spring?",
+answers:["Elastic potential","Kinetic","Nuclear","Sound"],
+correct:0
+},
+
+{
+subject:"PHYSICS",
+question:"A barometer measures what?",
+answers:["Atmospheric pressure","Temperature","Current","Mass"],
+correct:0
+},
+
+/* CHEMISTRY */
+
+{
+subject:"CHEMISTRY",
+question:"What is the chemical symbol for oxygen?",
+answers:["O","Ox","Og","C"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is the chemical symbol for hydrogen?",
+answers:["H","He","Hy","Hg"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is the atomic number of carbon?",
+answers:["4","6","8","12"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is the atomic number of oxygen?",
+answers:["6","7","8","10"],
+correct:2
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is the pH of neutral water?",
+answers:["0","5","7","14"],
+correct:2
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is Na?",
+answers:["Sodium","Nitrogen","Neon","Nickel"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is Cl?",
+answers:["Calcium","Chlorine","Carbon","Cobalt"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is Fe?",
+answers:["Fluorine","Iron","Francium","Fermium"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is Au?",
+answers:["Silver","Gold","Argon","Aluminium"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is Ag?",
+answers:["Gold","Silver","Argon","Aluminium"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is H₂O?",
+answers:["Hydrogen peroxide","Water","Oxygen","Hydrogen"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is CO₂?",
+answers:["Carbon dioxide","Carbon monoxide","Calcium oxide","Cobalt"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"NaCl is commonly called what?",
+answers:["Sugar","Salt","Acid","Alcohol"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is CH₄?",
+answers:["Methane","Ethane","Propane","Butane"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is C₂H₆?",
+answers:["Methane","Ethane","Propene","Ethyne"],
+correct:1
+},
+
+{
+subject:"CHEMISTRY",
+question:"Which turns blue litmus paper red?",
+answers:["Acid","Base","Salt","Water"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"Which turns red litmus paper blue?",
+answers:["Base","Acid","Salt","Alcohol"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is an element?",
+answers:["Pure substance of one type of atom","Mixture","Solution","Compound"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What is a compound?",
+answers:["Chemically combined elements","Physical mixture","Single atom","Solution"],
+correct:0
+},
+
+{
+subject:"CHEMISTRY",
+question:"What charge does an electron have?",
+answers:["Positive","Negative","Neutral","None"],
+correct:1
+}
+
+];
+
+
+/* =========================
+RANDOM 15 QUESTIONS
+========================= */
+
+var gameQuestions=[];
+
+var currentQuestion=0;
+
+var selectedAnswer=-1;
+
+var timer=30;
+
+var timerID=null;
+
+
+/* PRIZES */
+
+var prizes=[
+"₦100",
+"₦150",
+"₦200",
+"₦300",
+"₦500",
+"₦1,000",
+"₦2,500",
+"₦5,000",
+"₦10,000",
+"₦25,000",
+"₦50,000",
+"₦100,000",
+"₦250,000",
+"₦500,000",
+"₦1,000,000"
+];
+
+
+/* TIMER VALUES */
+
+var timerValues=[
+30,30,30,30,25,
+25,25,20,20,20,
+15,15,15,15,10
+];
+
+
+/* =========================
+SHUFFLE
+========================= */
+
+function shuffle(array){
+
+    for(var i=array.length-1;i>0;i--){
+
+        var j=Math.floor(Math.random()*(i+1));
+
+        var temp=array[i];
+
+        array[i]=array[j];
+
+        array[j]=temp;
+    }
+
+    return array;
+}
+
+
+/* =========================
+START GAME
+========================= */
+
+function startGame(){
+
+    clearInterval(timerID);
+
+    currentQuestion=0;
+
+    selectedAnswer=-1;
+
+    /*
+    Randomly select 15
+    from the question bank
+    */
+
+    gameQuestions=shuffle(questions.slice()).slice(0,15);
+
+    showScreen("game");
+
+    loadQuestion();
+}
+
+
+/* =========================
+SCREEN
+========================= */
+
+function showScreen(screen){
+
+    document.getElementById("home")
+    .className="screen";
+
+    document.getElementById("game")
+    .className="screen";
+
+    document.getElementById("result")
+    .className="screen";
+
+    document.getElementById(screen)
+    .className="screen show";
+}
+
+
+/* =========================
+LOAD QUESTION
+========================= */
+
+function loadQuestion(){
+
+    clearInterval(timerID);
+
+    selectedAnswer=-1;
+
+    var q=gameQuestions[currentQuestion];
+
+    document.getElementById("stage").innerHTML=
+    "STAGE "+(currentQuestion+1);
+
+    document.getElementById("prize").innerHTML=
+    prizes[currentQuestion];
+
+    document.getElementById("subject").innerHTML=
+    q.subject;
+
+    document.getElementById("question").innerHTML=
+    q.question;
+
+
+    for(var i=0;i<4;i++){
+
+        var button=
+        document.getElementById("answer"+i);
+
+        button.innerHTML=
+        String.fromCharCode(65+i)+". "+q.answers[i];
+
+        button.className="answer";
+
+        button.disabled=false;
+    }
+
+
+    document.getElementById("feedback")
+    .innerHTML="";
+
+    document.getElementById("submitButton")
+    .style.display="block";
+
+    document.getElementById("nextButton")
+    .style.display="none";
+
+
+    for(var x=0;x<15;x++){
+
+        document.getElementById("money"+x)
+        .classList.remove("current");
+    }
+
+    document.getElementById("money"+currentQuestion)
+    .classList.add("current");
+
+
+    timer=timerValues[currentQuestion];
+
+    updateTimer();
+
+
+    timerID=setInterval(function(){
+
+        timer--;
+
+        updateTimer();
+
+        if(timer<=0){
+
+            clearInterval(timerID);
+
+            timeUp();
+        }
+
+    },1000);
+}
+
+
+/* =========================
+TIMER
+========================= */
+
+function updateTimer(){
+
+    document.getElementById("timer")
+    .innerHTML=timer;
+}
+
+
+/* =========================
+SELECT
+========================= */
+
+function selectAnswer(index){
+
+    selectedAnswer=index;
+
+    for(var i=0;i<4;i++){
+
+        document.getElementById("answer"+i)
+        .classList.remove("selected");
+    }
+
+    document.getElementById("answer"+index)
+    .classList.add("selected");
+}
+
+
+/* =========================
+SUBMIT
+========================= */
+
+function submitAnswer(){
+
+    if(selectedAnswer===-1){
+
+        alert("Please select an answer!");
+
+        return;
+    }
+
+    clearInterval(timerID);
+
+    var q=gameQuestions[currentQuestion];
+
+
+    for(var i=0;i<4;i++){
+
+        document.getElementById("answer"+i)
+        .disabled=true;
+    }
+
+
+    document.getElementById("submitButton")
+    .style.display="none";
+
+
+    if(selectedAnswer===q.correct){
+
+        document.getElementById("answer"+selectedAnswer)
+        .classList.remove("selected");
+
+        document.getElementById("answer"+selectedAnswer)
+        .classList.add("correct");
+
+        document.getElementById("feedback")
+        .innerHTML="✅ CORRECT!";
+
+
+        if(currentQuestion===14){
+
+            setTimeout(function(){
+
+                winGame();
+
+            },1000);
+
+        }else{
+
+            document.getElementById("nextButton")
+            .style.display="block";
+        }
+
+
+    }else{
+
+        document.getElementById("answer"+selectedAnswer)
+        .classList.remove("selected");
+
+        document.getElementById("answer"+selectedAnswer)
+        .classList.add("wrong");
+
+        document.getElementById("answer"+q.correct)
+        .classList.add("correct");
+
+        document.getElementById("feedback")
+        .innerHTML="❌ WRONG!";
+
+        setTimeout(function(){
+
+            gameOver();
+
+        },1200);
+    }
+}
+
+
+/* =========================
+NEXT
+========================= */
+
+function nextQuestion(){
+
+    currentQuestion++;
+
+    loadQuestion();
+}
+
+
+/* =========================
+TIME UP
+========================= */
+
+function timeUp(){
+
+    var q=gameQuestions[currentQuestion];
+
+    for(var i=0;i<4;i++){
+
+        document.getElementById("answer"+i)
+        .disabled=true;
+    }
+
+    document.getElementById("answer"+q.correct)
+    .classList.add("correct");
+
+    document.getElementById("submitButton")
+    .style.display="none";
+
+    document.getElementById("feedback")
+    .innerHTML="⏰ TIME'S UP!";
+
+    setTimeout(function(){
+
+        gameOver();
+
+    },1200);
+}
+
+
+/* =========================
+GAME OVER
+========================= */
+
+function gameOver(){
+
+    clearInterval(timerID);
+
+    showScreen("result");
+
+    document.getElementById("resultIcon")
+    .innerHTML="❌";
+
+    document.getElementById("resultTitle")
+    .innerHTML="GAME OVER";
+
+    document.getElementById("resultText")
+    .innerHTML=
+    "You reached Stage "+
+    (currentQuestion+1)+
+    ".<br><br>"+
+    "Prize: "+
+    prizes[currentQuestion];
+}
+
+
+/* =========================
+WIN
+========================= */
+
+function winGame(){
+
+    clearInterval(timerID);
+
+    showScreen("result");
+
+    document.getElementById("resultIcon")
+    .innerHTML="🏆";
+
+    document.getElementById("resultTitle")
+    .innerHTML="YOU ARE A MILLIONAIRE!";
+
+    document.getElementById("resultText")
+    .innerHTML=
+    "🔥 CONGRATULATIONS! 🔥<br><br>"+
+    "You completed all 15 stages!<br><br>"+
+    "💰 ₦1,000,000 💰";
+}
+
+
+/* =========================
+HOME
+========================= */
+
+function goHome(){
+
+    clearInterval(timerID);
+
+    showScreen("home");
+}
+
 </script>
 
 </body>
-</html>
+        </html>
